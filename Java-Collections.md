@@ -24,7 +24,7 @@ public class SynchronizedCollection {
 	public static void main(String[] args) throws InterruptedException {
 
 		List<Integer> list = Collections.synchronizedList(new ArrayList<>());
-//		List<Integer> list = new ArrayList<>();
+		List<Integer> list = new ArrayList<>();
 
 		Thread t1 = new Thread(() -> list.add(1));
 		Thread t2 = new Thread(() -> list.add(2));
@@ -34,14 +34,14 @@ public class SynchronizedCollection {
 		t2.start();
 		t3.start();
 
-//		Thread.sleep(1);
+		Thread.sleep(1);
 		
-//		synchronized (list) {
+		synchronized (list) {
 			Iterator<Integer> itr = list.iterator();
 			while (itr.hasNext()) {
 				System.out.println(itr.next().intValue());
 			}
-//		}
+		}
 
 		System.out.println("END");
 	}
