@@ -8,5 +8,6 @@
     * Support concurrent operations
     * for retrieval operation it wait for the queue to be non empty
     * for addition wait for available space.
-3. 
+3. Reverse a List
+4. Sort array in Descending Order
  
