@@ -55,8 +55,46 @@ public class SynchronizedCollection {
 	}
 }
 
-```  
+```     
     * By using CopyOnWriteArrayList, no need to explicitly synchronize the list of iteration 
 
-```  
+```java   
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class CopyOnWriteArrayListDemo {
+	private static int count = 0;
+
+	public static void main(String[] args) throws InterruptedException {
+		List<Integer> list = new ArrayList<>();
+//		List<Integer> list = new CopyOnWriteArrayList<>();
+
+
+		Thread t1 = new Thread(() -> synchrIssue(list));
+		Thread t2 = new Thread(() -> synchrIssue(list));
+		Thread t3 = new Thread(() -> synchrIssue(list));
+
+		t1.start();
+		t2.start();
+		t3.start();
+
+	}
+	
+	public static void synchrIssue(List<Integer> list) {
+		
+		list.add(count++);
+		
+		Iterator<Integer> itr = list.iterator();
+		while (itr.hasNext()) {
+			System.out.println(itr.next().intValue());
+		}
+
+	}
+
+}
+
+```     
  
