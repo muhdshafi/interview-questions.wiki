@@ -55,8 +55,9 @@ public class SynchronizedCollection {
 	}
 }
 
-```     
-    * By using CopyOnWriteArrayList, no need to explicitly synchronize the list of iteration 
+```   
+     * By Using the CopyOnWriteArrayList , no need to explicitly synchronize the list. 
+
 
 ```java   
 
