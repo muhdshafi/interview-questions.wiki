@@ -16,5 +16,11 @@ https://stackoverflow.com/questions/7939257/wait-until-all-threads-finish-their-
     * Runnable Task can be run using Thread class or ExeuctorService, where as Callable task can be run using ExecutorService only.
     * Runnable doesn't accept any parameter nor return a any value
     * Callable doesn't accept any parameter but return generic value
+* Custom Thread Pool Implementation  
+???   
+
+
+
+
     * Runnable doesn't propagate any Checked Exception as it doesn't have throws keyword  with method.
     * Callable propagate checked exceptions, the result or Exception is wrapped in Future Object. 
